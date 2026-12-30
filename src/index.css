@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F7F1E5;
+    color: #1E1B18;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, textarea.code-input, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Cartoon comic ink outlines & tactile press buttons */
+.comic-card {
+  border: 3px solid #1E1B18;
+  box-shadow: 0 5px 0 #1E1B18;
+}
+
+.comic-card-sm {
+  border: 2.5px solid #1E1B18;
+  box-shadow: 0 3px 0 #1E1B18;
+}
+
+.comic-btn {
+  border: 3px solid #1E1B18;
+  box-shadow: 0 4px 0 #1E1B18;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.comic-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #1E1B18;
+}
+
+.comic-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1E1B18;
+}
+
+.comic-text-outline {
+  text-shadow:
+    -2px -2px 0 #1E1B18,
+     2px -2px 0 #1E1B18,
+    -2px  2px 0 #1E1B18,
+     2px  2px 0 #1E1B18,
+     0px  4px 0 #1E1B18;
+}
+
+.comic-text-outline-sm {
+  text-shadow:
+    -1.5px -1.5px 0 #1E1B18,
+     1.5px -1.5px 0 #1E1B18,
+    -1.5px  1.5px 0 #1E1B18,
+     1.5px  1.5px 0 #1E1B18,
+     0px    2.5px 0 #1E1B18;
+}
+
+/* Level Select vertical stripes inspired by mobile escape-room games */
+.level-select-bg {
+  background-color: #B8EBF2;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #B8EBF2 0px,
+    #B8EBF2 64px,
+    #CCF2F7 64px,
+    #CCF2F7 128px
+  );
+}
+
+/* Hinged 3D Door Swing Animation */
+.door-frame {
+  perspective: 1100px;
+}
+
+.door-leaf {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.door-leaf.is-open {
+  transform: rotateY(-72deg);
+}
+
+/* Sunburst rays behind Level Clear badge */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sunburst-spin {
+  animation: slow-spin 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunburst-spin {
+    animation: none;
+  }
+  .door-leaf {
+    transition-duration: 150ms;
+  }
+}
+
+/* Custom subtle scrollbars for code editor and modals */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(30, 27, 24, 0.06);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 27, 24, 0.28);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 27, 24, 0.45);
+}

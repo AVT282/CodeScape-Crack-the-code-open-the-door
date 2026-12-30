@@ -1,0 +1,8 @@
+{
+  "name": "CodeScape",
+  "description": "An illustrated 2D coding escape-room adventure where players investigate mysterious rooms, discover hidden clues, debug broken Java programs, and write code to unlock the exit door.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
